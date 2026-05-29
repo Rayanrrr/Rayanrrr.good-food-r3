@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>තෙම්පරාදුව | Themparaduwa - Premium Homemade Sri Lankan Food</title>
+    <meta name="description" content="Premium homemade Sri Lankan food. Delicious flavors made with love. Order via WhatsApp.">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --red: #8B0000;
+            --red-light: #A52A2A;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --text-gray: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
+            background-color: var(--black);
+            color: var(--text-gray);
+            overflow-x: hidden;
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-sinhala {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold); }
+            50% { box-shadow: 0 0 20px var(--gold), 0 0 30px var(--gold); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        @keyframes pulse-gold {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-glow { animation: glow 2s ease-in-out infinite; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .hover-gold:hover {
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-light) 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+            color: var(--black);
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .section-padding {
+            padding: 100px 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 16px;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        
+        /* Admin Styles */
+        .admin-sidebar {
+            background: var(--dark-gray);
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .admin-input {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        
+        .admin-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        /* Floating WhatsApp */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        
+        // Default Data
+        const defaultMenuItems = [
+            { id: 1, sinhala: "කූනිස්සෝ චිලි පෙස්ටි", english: "Shrimp Chili Paste", price: "450", desc: "Spicy shrimp chili paste made with fresh ingredients", image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400" },
+            { id: 2, sinhala: "කෙසෙල් මුව චිලි පෙස්ටි", english: "Banana Blossom Chili Paste", price: "350", desc: "Traditional banana blossom chili paste", image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400" },
+            { id: 3, sinhala: "උම්බලකඩ චිලි පෙස්ටි", english: "Maldive Fish Chili Paste", price: "400", desc: "Authentic Maldive fish chili paste", image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=400" },
+            { id: 4, sinhala: "ලුණු දෙහි", english: "Lime Pickle", price: "300", desc: "Tangy and spicy lime pickle", image: "https://images.unsplash.com/photo-1596560548464-f010549b84d7?w=400" },
+            { id: 5, sinhala: "මාළු කට්ලට්", english: "Fish Cutlets", price: "35", desc: "Crispy fish cutlets per piece", image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400" },
+            { id: 6, sinhala: "එළවළු කට්ලට්", english: "Vegetable Cutlets", price: "30", desc: "Delicious vegetable cutlets per piece", image: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=400" },
+            { id: 7, sinhala: "චීස් කට්ලට්", english: "Cheese Cutlets", price: "40", desc: "Cheesy cutlets per piece", image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400" },
+            { id: 8, sinhala: "මාළු රෝල්ස්", english: "Fish Rolls", price: "45", desc: "Crispy fish rolls per piece", image: "https://images.unsplash.com/photo-1625220194771-7eb586ea1937?w=400" },
+            { id: 9, sinhala: "චිකන් රෝල්ස්", english: "Chicken Rolls", price: "50", desc: "Savory chicken rolls per piece", image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400" },
+            { id: 10, sinhala: "එළවළු රෝල්ස්", english: "Vegetable Rolls", price: "35", desc: "Fresh vegetable rolls per piece", image: "https://images.unsplash.com/photo-1541529086526-db283c563270?w=400" },
+            { id: 11, sinhala: "චීස් චිකන් රෝල්ස්", english: "Cheese Chicken Rolls", price: "60", desc: "Cheese chicken rolls per piece", image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400" },
+            { id: 12, sinhala: "ටූනා සැන්විච්", english: "Tuna Sandwich", price: "250", desc: "Fresh tuna sandwich", image: "https://images.unsplash.com/photo-1550507992-eb63f5b4f8d7?w=400" },
+            { id: 13, sinhala: "චිකන් සැන්විච්", english: "Chicken Sandwich", price: "280", desc: "Delicious chicken sandwich", image: "https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?w=400" },
+            { id: 14, sinhala: "චිකන් චීස් සැන්විච්", english: "Chicken Cheese Sandwich", price: "320", desc: "Chicken cheese sandwich", image: "https://images.unsplash.com/photo-1475090169767-40ed8d18f67d?w=400" }
+        ];
+        
+        const defaultGallery = [
+            "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600",
+            "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=600",
+            "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600",
+            "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",
+            "https://images.unsplash.com/photo-1541529086526-db283c563270?w=600",
+            "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600"
+        ];
+        
+        // Icons component using Lucide
+        const Icon = ({ name, size = 24, className = "" }) => {
+            const iconRef = useRef(null);
+            useEffect(() => {
+                if (iconRef.current && window.lucide) {
+                    iconRef.current.innerHTML = '';
+                    const icon = window.lucide.createElement(window.lucide.icons[name]);
+                    if (icon) {
+                        icon.setAttribute('width', size);
+                        icon.setAttribute('height', size);
+                        iconRef.current.appendChild(icon);
+                    }
+                }
+            }, [name, size]);
+            return <span ref={iconRef} className={className} style={{ display: 'inline-flex' }} />;
+        };
+        
+        // Storage Helper
+        const Storage = {
+            get: (key, defaultValue) => {
+                try {
+                    const item = localStorage.getItem(key);
+                    return item ? JSON.parse(item) : defaultValue;
+                } catch {
+                    return defaultValue;
+                }
+            },
+            set: (key, value) => localStorage.setItem(key, JSON.stringify(value))
+        };
+        
+        // Main App Component
+        const App = () => {
+            const [lang, setLang] = useState('sinhala');
+            const [isAdmin, setIsAdmin] = useState(false);
+            const [showAdminLogin, setShowAdminLogin] = useState(false);
+            const [adminPassword, setAdminPassword] = useState('');
+            const [activeSection, setActiveSection] = useState('dashboard');
+            const [menuItems, setMenuItems] = useState(Storage.get('menuItems', defaultMenuItems));
+            const [gallery, setGallery] = useState(Storage.get('gallery', defaultGallery));
+            const [heroText, setHeroText] = useState(Storage.get('heroText', {
+                title: "තෙම්පරාදුව (Themparaduwa)",
+                sinhalaSubtitle: "රසට කන්න ආස ඔබ වෙනුවෙන්ම",
+                englishSubtitle: "Delicious homemade Sri Lankan flavors made with love"
+            }));
+            const [aboutText, setAboutText] = useState(Storage.get('aboutText', {
+                sinhala: "අපි සාදන්නේ ආදරයෙන් යුතුව, ශ්‍රී ලාංකික සාම්ප්‍රදායික රසවත් කෑම. ස්වභාවික ද්‍රව්‍ය, සනීපාරක්ෂක ක්‍රම සහ විශිෂ්ට ගුණාත්මකභාවය අපගේ ප්‍රමුඛතාවයයි.",
+                english: "We prepare delicious traditional Sri Lankan food with love. Natural ingredients, hygienic methods, and excellent quality are our priorities."
+            }));
+            const [contactInfo, setContactInfo] = useState(Storage.get('contactInfo', {
+                phone: "0725018517",
+                whatsapp: "0725018517",
+                facebook: "https://www.facebook.com/profile.php?id=61590598074743",
+                location: "Online Service"
+            }));
+            const [cateringText, setCateringText] = useState(Storage.get('cateringText', {
+                sinhala: "සියළුම උත්සව අවස්ථාවන් සඳහා කෑම ඔඩර් බාර ගනු ලැබේ",
+                english: "We accept food orders for all kinds of events and special occasions."
+            }));
+            const [lightboxImage, setLightboxImage] = useState(null);
+            const [scrollY, setScrollY] = useState(0);
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            
+            useEffect(() => {
+                const handleScroll = () => setScrollY(window.scrollY);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            useEffect(() => {
+                Storage.set('menuItems', menuItems);
+                Storage.set('gallery', gallery);
+                Storage.set('heroText', heroText);
+                Storage.set('aboutText', aboutText);
+                Storage.set('contactInfo', contactInfo);
+                Storage.set('cateringText', cateringText);
+            }, [menuItems, gallery, heroText, aboutText, contactInfo, cateringText]);
+            
+            const toggleLang = () => setLang(prev => prev === 'sinhala' ? 'english' : 'sinhala');
+            
+            const handleAdminLogin = () => {
+                if (adminPassword === '9517') {
+                    setIsAdmin(true);
+                    setShowAdminLogin(false);
+                    setAdminPassword('');
+                } else {
+                    alert('Incorrect password!');
+                }
+            };
+            
+            const t = (sinhala, english) => lang === 'sinhala' ? sinhala : english;
+            
+            const scrollToSection = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                setMobileMenuOpen(false);
+            };
+            
+            // Navigation
+            const Navigation = () => (
+                <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrollY > 50 ? 'bg-black/90 backdrop-blur-md shadow-lg' : 'bg-transparent'}`}>
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between items-center h-20">
+                            <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollToSection('hero')}>
+                                <span className="text-2xl font-bold gold-gradient-text font-playfair">තෙම්පරාදුව</span>
+                            </div>
+                            
+                            <div className="hidden md:flex items-center gap-8">
+                                {['home', 'menu', 'about', 'gallery', 'contact'].map((item) => (
+                                    <button key={item} onClick={() => scrollToSection(item === 'home' ? 'hero' : item)} 
+                                        className="text-sm uppercase tracking-wider hover:text-yellow-500 transition-colors">
+                                        {t(
+                                            item === 'home' ? 'මුල් පිටුව' : 
+                                            item === 'menu' ? 'මෙනුව' : 
+                                            item === 'about' ? 'අපි ගැන' : 
+                                            item === 'gallery' ? 'ගැලරිය' : 'සම්බන්ධතා',
+                                            item.charAt(0).toUpperCase() + item.slice(1)
+                                        )}
+                                    </button>
+                                ))}
+                                <button onClick={toggleLang} className="btn-gold text-sm py-2 px-4">
+                                    {lang === 'sinhala' ? 'English' : 'සිංහල'}
+                                </button>
+                            </div>
+                            
+                            <div className="md:hidden flex items-center gap-4">
+                                <button onClick={toggleLang} className="text-gold text-sm font-bold">
+                                    {lang === 'sinhala' ? 'EN' : 'සිං'}
+                                </button>
+                                <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-white">
+                                    <Icon name={mobileMenuOpen ? "X" : "Menu"} size={28} />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {mobileMenuOpen && (
+                        <div className="md:hidden bg-black/95 backdrop-blur-md border-t border-gold/20">
+                            <div className="px-4 py-6 space-y-4">
+                                {['home', 'menu', 'about', 'gallery', 'contact'].map((item) => (
+                                    <button key={item} onClick={() => scrollToSection(item === 'home' ? 'hero' : item)}
+                                        className="block w-full text-left text-lg py-2 hover:text-yellow-500 transition-colors">
+                                        {t(
+                                            item === 'home' ? 'මුල් පිටුව' : 
+                                            item === 'menu' ? 'මෙනුව' : 
+                                            item === 'about' ? 'අපි ගැන' : 
+                                            item === 'gallery' ? 'ගැලරිය' : 'සම්බන්ධතා',
+                                            item.charAt(0).toUpperCase() + item.slice(1)
+                                        )}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </nav>
+            );
+            
+            // Hero Section
+            const Hero = () => (
+                <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+                    <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1920')] bg-cover bg-center">
+                        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/90"></div>
+                    </div>
+                    
+                    <div className="absolute inset-0 overflow-hidden">
+                        {[...Array(20)].map((_, i) => (
+                            <div key={i} className="absolute animate-float opacity-20" 
+                                style={{
+                                    left: `${Math.random() * 100}%`,
+                                    top: `${Math.random() * 100}%`,
+                                    animationDelay: `${Math.random() * 5}s`,
+                                    animationDuration: `${5 + Math.random() * 5}s`
+                                }}>
+                                <div className="w-2 h-2 bg-yellow-500 rounded-full animate-glow"></div>
+                            </div>
+                        ))}
+                    </div>
+                    
+                    <div className="relative z-10 text-center px-4 max-w-5xl mx-auto animate-fade-in-up">
+                        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 font-playfair gold-gradient-text">
+                            {heroText.title}
+                        </h1>
+                        <p className="text-xl md:text-3xl mb-4 font-sinhala text-yellow-100/90">
+                            {lang === 'sinhala' ? heroText.sinhalaSubtitle : heroText.englishSubtitle}
+                        </p>
+                        <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                            {lang === 'english' ? heroText.sinhalaSubtitle : heroText.englishSubtitle}
+                        </p>
+                        
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                            <a href={`https://wa.me/94${contactInfo.whatsapp.slice(1)}`} target="_blank" className="btn-gold text-lg">
+                                <Icon name="MessageCircle" size={20} />
+                                {t('WhatsApp ඇණවුම', 'Order via WhatsApp')}
+                            </a>
+                            <a href={`tel:${contactInfo.phone}`} className="btn-primary text-lg">
+                                <Icon name="Phone" size={20} />
+                                {t('අමතන්න', 'Call Now')}
+                            </a>
+                            <button onClick={() => scrollToSection('menu')} className="border-2 border-gold text-gold px-8 py-3 rounded-full hover:bg-gold hover:text-black transition-all font-semibold">
+                                {t('මෙනුව බලන්න', 'Explore Menu')}
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                        <button onClick={() => scrollToSection('about')} className="text-gold">
+                            <Icon name="ChevronDown" size={32} />
+                        </button>
+                    </div>
+                </section>
+            );
+            
+            // About Section
+            const About = () => (
+                <section id="about" className="section-padding bg-gradient-to-b from-black to-gray-900">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="grid md:grid-cols-2 gap-12 items-center">
+                            <div className="relative">
+                                <div className="absolute -inset-4 bg-gradient-to-r from-red-900/30 to-yellow-900/30 rounded-2xl blur-xl"></div>
+                                <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=800" 
+                                    alt="Sri Lankan Food" 
+                                    className="relative rounded-2xl shadow-2xl w-full h-[500px] object-cover hover:scale-105 transition-transform duration-500" />
+                            </div>
+                            
+                            <div className="space-y-6">
+                                <h2 className="text-4xl md:text-5xl font-bold font-playfair gold-gradient-text mb-6">
+                                    {t('අපි ගැන', 'About Us')}
+                                </h2>
+                                <div className="space-y-4 text-lg leading-relaxed">
+                                    <p className="font-sinhala text-gray-300">{aboutText.sinhala}</p>
+                                    <p className="text-gray-400">{aboutText.english}</p>
+                                </div>
+                                
+                                <div className="grid grid-cols-2 gap-4 mt-8">
+                                    {[
+                                        { icon: "Heart", sinhala: "ආදරයෙන් සාදන ලද", english: "Made with Love" },
+                                        { icon: "Leaf", sinhala: "ස්වභාවික ද්‍රව්‍ය", english: "Fresh Ingredients" },
+                                        { icon: "Shield", sinhala: "සනීපාරක්ෂක ක්‍රම", english: "Hygienic Methods" },
+                                        { icon: "Star", sinhala: "විශිෂ්ට ගුණාත්මකභාවය", english: "Premium Quality" }
+                                    ].map((item, idx) => (
+                                        <div key={idx} className="glass-card p-4 rounded-xl hover-gold transition-all cursor-default">
+                                            <Icon name={item.icon} size={28} className="text-gold mb-2" />
+                                            <p className="font-sinhala text-sm text-gray-300">{item.sinhala}</p>
+                                            <p className="text-xs text-gray-500">{item.english}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+            
+            // Menu Section
+            const Menu = () => {
+                const [filter, setFilter] = useState('all');
+                
+                const categories = [
+                    { id: 'all', sinhala: 'සියලුම', english: 'All' },
+                    { id: 'paste', sinhala: 'පෙස්ටි', english: 'Pastes' },
+                    { id: 'cutlet', sinhala: 'කට්ලට්', english: 'Cutlets' },
+                    { id: 'roll', sinhala: 'රෝල්ස්', english: 'Rolls' },
+                    { id: 'sandwich', sinhala: 'සැන්විච්', english: 'Sandwiches' }
+                ];
+                
+                const filteredItems = filter === 'all' ? menuItems : menuItems.filter(item => {
+                    if (filter === 'paste') return item.english.includes('Paste') || item.english.includes('Pickle');
+                    if (filter === 'cutlet') return item.english.includes('Cutlet');
+                    if (filter === 'roll') return item.english.includes('Roll');
+                    if (filter === 'sandwich') return item.english.includes('Sandwich');
+                    return true;
+                });
+                
+                return (
+                    <section id="menu" className="section-padding bg-black">
+                        <div className="max-w-7xl mx-auto">
+                            <h2 className="text-4xl md:text-5xl font-bold text-center font-playfair gold-gradient-text mb-4">
+                                {t('අපගේ මෙනුව', 'Our Menu')}
+                            </h2>
+                            <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
+                                {t('රසවත් ශ්‍රී ලාංකික කෑම රස බලන්න', 'Discover our delicious Sri Lankan flavors')}
+                            </p>
+                            
+                            <div className="flex flex-wrap justify-center gap-3 mb-12">
+                                {categories.map(cat => (
+                                    <button key={cat.id} onClick={() => setFilter(cat.id)}
+                                        className={`px-6 py-2 rounded-full transition-all ${filter === cat.id ? 'bg-gold text-black font-bold' : 'border border-gold/30 text-gold hover:bg-gold/10'}`}>
+                                        {t(cat.sinhala, cat.english)}
+                                    </button>
+                                ))}
+                            </div>
+                            
+                            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                {filteredItems.map((item, idx) => (
+                                    <div key={item.id} className="glass-card rounded-2xl overflow-hidden hover-gold transition-all duration-300 group">
+                                        <div className="relative overflow-hidden h-48">
+                                            <img src={item.image} alt={item.english} 
+                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                                            <div className="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-sm font-bold">
+                                                Rs. {item.price}
+                                            </div>
+                                        </div>
+                                        <div className="p-5">
+                                            <h3 className="font-sinhala text-lg font-bold text-gold mb-1">{item.sinhala}</h3>
+                                            <p className="text-sm text-gray-400 mb-3">{item.english}</p>
+                                            <p className="text-xs text-gray-500 mb-4 line-clamp-2">{item.desc}</p>
+                                            <a href={`https://wa.me/94${contactInfo.whatsapp.slice(1)}?text=Hi, I want to order ${item.english} (Rs. ${item.price})`} 
+                                                target="_blank"
+                                                className="w-full btn-primary text-sm justify-center py-2">
+                                                <Icon name="ShoppingCart" size={16} />
+                                                {t('ඇණවුම් කරන්න', 'Order Now')}
+                                            </a>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                );
+            };
+            
+            // Catering Section
+            const Catering = () => (
+                <section className="section-padding bg-gradient-to-b from-gray-900 to-black relative overflow-hidden">
+                    <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920')] bg-cover bg-center"></div>
+                    <div className="max-w-7xl mx-auto relative z-10">
+                        <div className="text-center mb-12">
+                            <h2 className="text-4xl md:text-5xl font-bold font-playfair gold-gradient-text mb-6">
+                                {t('උත්සව සේවා', 'Catering Services')}
+                            </h2>
+                            <p className="text-2xl md:text-3xl font-sinhala text-yellow-100/90 max-w-3xl mx-auto leading-relaxed">
+                                {cateringText.sinhala}
+                            </p>
+                            <p className="text-xl text-gray-400 mt-4 max-w-3xl mx-auto">
+                                {cateringText.english}
+                            </p>
+                        </div>
+                        
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {[
+                                { icon: "Users", sinhala: "උත්සව", english: "Weddings" },
+                                { icon: "PartyPopper", sinhala: "උත්සව", english: "Parties" },
+                                { icon: "Briefcase", sinhala: "ව්‍යාපාරික", english: "Corporate" },
+                                { icon: "Home", sinhala: "පෞද්ගලික", english: "Private Events" }
+                            ].map((event, idx) => (
+                                <div key={idx} className="glass-card p-8 rounded-2xl text-center hover-gold transition-all group cursor-default">
+                                    <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-red-900 to-red-700 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <Icon name={event.icon} size={32} className="text-gold" />
+                                    </div>
+                                    <h3 className="font-sinhala text-lg font-bold text-gold mb-1">{event.sinhala}</h3>
+                                    <p className="text-gray-400">{event.english}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+            
+            // Gallery Section
+            const Gallery = () => (
+                <section id="gallery" className="section-padding bg-black">
+                    <div className="max-w-7xl mx-auto">
+                        <h2 className="text-4xl md:text-5xl font-bold text-center font-playfair gold-gradient-text mb-12">
+                            {t('ගැලරිය', 'Gallery')}
+                        </h2>
+                        
+                        <div className="masonry-grid">
+                            {gallery.map((img, idx) => (
+                                <div key={idx} className="masonry-item cursor-pointer group" onClick={() => setLightboxImage(img)}>
+                                    <div className="relative overflow-hidden rounded-xl">
+                                        <img src={img} alt={`Gallery ${idx + 1}`} 
+                                            className="w-full h-auto group-hover:scale-110 transition-transform duration-500" />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4">
+                                            <Icon name="ZoomIn" size={32} className="text-gold" />
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    
+                    {lightboxImage && (
+                        <div className="lightbox-overlay" onClick={() => setLightboxImage(null)}>
+                            <button className="absolute top-6 right-6 text-white hover:text-gold transition-colors">
+                                <Icon name="X" size={40} />
+                            </button>
+                            <img src={lightboxImage} alt="Lightbox" className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg" />
+                        </div>
+                    )}
+                </section>
+            );
+            
+            // Order Form Section
+            const OrderForm = () => {
+                const [formData, setFormData] = useState({ name: '', phone: '', details: '' });
+                const [submitted, setSubmitted] = useState(false);
+                
+                const handleSubmit = (e) => {
+                    e.preventDefault();
+                    if (!formData.name || !formData.phone || !formData.details) {
+                        alert(t('කරුණාකර සියලු ක්ෂේත්‍ර පුරවන්න', 'Please fill all fields'));
+                        return;
+                    }
+                    const message = `New Order from Themparaduwa:\n\nName: ${formData.name}\nPhone: ${formData.phone}\nOrder: ${formData.details}`;
+                    window.open(`https://wa.me/94${contactInfo.whatsapp.slice(1)}?text=${encodeURIComponent(message)}`, '_blank');
+                    setSubmitted(true);
+                    setTimeout(() => setSubmitted(false), 3000);
+                    setFormData({ name: '', phone: '', details: '' });
+                };
+                
+                return (
+                    <section className="section-padding bg-gradient-to-b from-black to-gray-900">
+                        <div className="max-w-3xl mx-auto">
+                            <h2 className="text-4xl md:text-5xl font-bold text-center font-playfair gold-gradient-text mb-12">
+                                {t('ඔන්ලයින් ඇණවුම්', 'Online Order')}
+                            </h2>
+                            
+                            <form onSubmit={handleSubmit} className="glass-card p-8 md:p-12 rounded-2xl space-y-6">
+                                <div>
+                                    <label className="block text-gold mb-2 font-sinhala">{t('නම', 'Name')}</label>
+                                    <input type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})}
+                                        className="admin-input" placeholder={t('ඔබගේ නම', 'Your Name')} />
+                                </div>
+                                <div>
+                                    <label className="block text-gold mb-2 font-sinhala">{t('දුරකථන අංකය', 'Phone Number')}</label>
+                                    <input type="tel" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})}
+                                        className="admin-input" placeholder="07X XXX XXXX" />
+                                </div>
+                                <div>
+                                    <label className="block text-gold mb-2 font-sinhala">{t('ඇණවුම් විස්තර', 'Order Details')}</label>
+                                    <textarea value={formData.details} onChange={e => setFormData({...formData, details: e.target.value})}
+                                        className="admin-input h-32 resize-none" placeholder={t('ඔබට අවශ්‍ය කෑම සහ ප්‍රමාණය', 'Food items and quantities needed')} />
+                                </div>
+                                <button type="submit" className="w-full btn-gold text-lg justify-center py-4">
+                                    <Icon name="Send" size={20} />
+                                    {submitted ? t('යවන ලදී!', 'Sent!') : t('WhatsApp ඇණවුම යවන්න', 'Send WhatsApp Order')}
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+                );
+            };
+            
+            // Contact Section
+            const Contact = () => (
+                <section id="contact" className="section-padding bg-black">
+                    <div className="max-w-7xl mx-auto">
+                        <h2 className="text-4xl md:text-5xl font-bold text-center font-playfair gold-gradient-text mb-12">
+                            {t('සම්බන්ධතා', 'Contact Us')}
+                        </h2>
+                        
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            {[
+                                { icon: "Phone", title: t('දුරකථන', 'Phone'), value: contactInfo.phone, link: `tel:${contactInfo.phone}` },
+                                { icon: "MessageCircle", title: 'WhatsApp', value: contactInfo.whatsapp, link: `https://wa.me/94${contactInfo.whatsapp.slice(1)}` },
+                                { icon: "MapPin", title: t('ස්ථානය', 'Location'), value: contactInfo.location, link: '#' },
+                                { icon: "Facebook", title: 'Facebook', value: 'Themparaduwa', link: contactInfo.facebook }
+                            ].map((item, idx) => (
+                                <a key={idx} href={item.link} target={item.link.startsWith('http') ? '_blank' : undefined}
+                                    className="glass-card p-8 rounded-2xl text-center hover-gold transition-all group">
+                                    <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-gold/20 to-gold/5 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <Icon name={item.icon} size={32} className="text-gold" />
+                                    </div>
+                                    <h3 className="text-gold font-bold mb-2">{item.title}</h3>
+                                    <p className="text-gray-300">{item.value}</p>
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+            
+            // Footer
+            const Footer = () => (
+                <footer className="bg-gray-950 border-t border-gold/20 py-12">
+                    <div className="max-w-7xl mx-auto px-4">
+                        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+                            <div className="text-center md:text-left">
+                                <h3 className="text-2xl font-bold gold-gradient-text font-playfair mb-2">තෙම්පරාදුව</h3>
+                                <p className="text-gray-500 text-sm">Themparaduwa - Premium Homemade Sri Lankan Food</p>
+                            </div>
+                            
+                            <div className="flex gap-6">
+                                <a href={contactInfo.facebook} target="_blank" className="text-gray-400 hover:text-gold transition-colors">
+                                    <Icon name="Facebook" size={24} />
+                                </a>
+                                <a href={`https://wa.me/94${contactInfo.whatsapp.slice(1)}`} target="_blank" className="text-gray-400 hover:text-green-500 transition-colors">
+                                    <Icon name="MessageCircle" size={24} />
+                                </a>
+                                <a href={`tel:${contactInfo.phone}`} className="text-gray-400 hover:text-gold transition-colors">
+                                    <Icon name="Phone" size={24} />
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-600 text-sm">
+                            <p>© 2024 තෙම්පරාදුව (Themparaduwa). All rights reserved.</p>
+                        </div>
+                        
+                        <div className="mt-4 text-center">
+                            <button onClick={() => setShowAdminLogin(true)} className="text-xs text-gray-700 hover:text-gray-500 transition-colors">
+                                Admin
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+            );
+            
+            // Admin Panel
+            const AdminPanel = () => {
+                if (!isAdmin) return null;
+                
+                const [editMenuItem, setEditMenuItem] = useState(null);
+                const [newItem, setNewItem] = useState({ sinhala: '', english: '', price: '', desc: '', image: '' });
+                
+                const updateMenuItem = (id, updates) => {
+                    setMenuItems(prev => prev.map(item => item.id === id ? { ...item, ...updates } : item));
+                };
+                
+                const deleteMenuItem = (id) => {
+                    if (confirm('Delete this item?')) {
+                        setMenuItems(prev => prev.filter(item => item.id !== id));
+                    }
+                };
+                
+                const addMenuItem = () => {
+                    if (!newItem.sinhala || !newItem.english || !newItem.price) {
+                        alert('Please fill required fields');
+                        return;
+                    }
+                    const id = Math.max(...menuItems.map(i => i.id), 0) + 1;
+                    setMenuItems(prev => [...prev, { ...newItem, id }]);
+                    setNewItem({ sinhala: '', english: '', price: '', desc: '', image: '' });
+                };
+                
+                const addGalleryImage = (url) => {
+                    if (url) setGallery(prev => [...prev, url]);
+                };
+                
+                const removeGalleryImage = (idx) => {
+                    setGallery(prev => prev.filter((_, i) => i !== idx));
+                };
+                
+                return (
+                    <div className="fixed inset-0 z-[3000] bg-gray-900 flex">
+                        <div className="w-64 admin-sidebar p-6 flex flex-col">
+                            <h2 className="text-2xl font-bold gold-gradient-text mb-8">Admin Panel</h2>
+                            <nav className="space-y-2 flex-1">
+                                {[
+                                    { id: 'dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
+                                    { id: 'menu', label: 'Menu Manager', icon: 'UtensilsCrossed' },
+                                    { id: 'hero', label: 'Homepage Editor', icon: 'Home' },
+                                    { id: 'about', label: 'About Editor', icon: 'Info' },
+                                    { id: 'gallery', label: 'Gallery Manager', icon: 'Image' },
+                                    { id: 'contact', label: 'Contact Editor', icon: 'Contact' },
+                                    { id: 'catering', label: 'Catering Editor', icon: 'Calendar' }
+                                ].map(item => (
+                                    <button key={item.id} onClick={() => setActiveSection(item.id)}
+                                        className={`w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 transition-all ${activeSection === item.id ? 'bg-gold/20 text-gold' : 'text-gray-400 hover:text-white hover:bg-white/5'}`}>
+                                        <Icon name={item.icon} size={18} />
+                                        {item.label}
+                                    </button>
+                                ))}
+                            </nav>
+                            <button onClick={() => setIsAdmin(false)} className="mt-auto btn-primary w-full justify-center">
+                                <Icon name="LogOut" size={18} /> Logout
+                            </button>
+                        </div>
+                        
+                        <div className="flex-1 p-8 overflow-y-auto">
+                            <div className="max-w-4xl mx-auto">
+                                {activeSection === 'dashboard' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">Dashboard</h2>
+                                        <div className="grid sm:grid-cols-3 gap-6">
+                                            <div className="glass-card p-6 rounded-xl">
+                                                <p className="text-gray-400">Menu Items</p>
+                                                <p className="text-3xl font-bold text-gold">{menuItems.length}</p>
+                                            </div>
+                                            <div className="glass-card p-6 rounded-xl">
+                                                <p className="text-gray-400">Gallery Images</p>
+                                                <p className="text-3xl font-bold text-gold">{gallery.length}</p>
+                                            </div>
+                                            <div className="glass-card p-6 rounded-xl">
+                                                <p className="text-gray-400">Status</p>
+                                                <p className="text-lg font-bold text-green-400">Active</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                                
+                                {activeSection === 'menu' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">Menu Manager</h2>
+                                        
+                                        <div className="glass-card p-6 rounded-xl mb-8">
+                                            <h3 className="text-xl text-gold mb-4">Add New Item</h3>
+                                            <div className="grid md:grid-cols-2 gap-4">
+                                                <input className="admin-input" placeholder="Sinhala Name" value={newItem.sinhala} onChange={e => setNewItem({...newItem, sinhala: e.target.value})} />
+                                                <input className="admin-input" placeholder="English Name" value={newItem.english} onChange={e => setNewItem({...newItem, english: e.target.value})} />
+                                                <input className="admin-input" placeholder="Price (Rs.)" value={newItem.price} onChange={e => setNewItem({...newItem, price: e.target.value})} />
+                                                <input className="admin-input" placeholder="Image URL" value={newItem.image} onChange={e => setNewItem({...newItem, image: e.target.value})} />
+                                                <textarea className="admin-input md:col-span-2" placeholder="Description" value={newItem.desc} onChange={e => setNewItem({...newItem, desc: e.target.value})} />
+                                            </div>
+                                            <button onClick={addMenuItem} className="btn-gold mt-4">
+                                                <Icon name="Plus" size={18} /> Add Item
+                                            </button>
+                                        </div>
+                                        
+                                        <div className="space-y-4">
+                                            {menuItems.map(item => (
+                                                <div key={item.id} className="glass-card p-4 rounded-xl flex flex-col md:flex-row gap-4 items-start md:items-center">
+                                                    <img src={item.image} className="w-20 h-20 rounded-lg object-cover" alt="" />
+                                                    <div className="flex-1">
+                                                        {editMenuItem === item.id ? (
+                                                            <div className="grid md:grid-cols-2 gap-2">
+                                                                <input className="admin-input" value={item.sinhala} onChange={e => updateMenuItem(item.id, {sinhala: e.target.value})} />
+                                                                <input className="admin-input" value={item.english} onChange={e => updateMenuItem(item.id, {english: e.target.value})} />
+                                                                <input className="admin-input" value={item.price} onChange={e => updateMenuItem(item.id, {price: e.target.value})} />
+                                                                <input className="admin-input" value={item.image} onChange={e => updateMenuItem(item.id, {image: e.target.value})} />
+                                                                <textarea className="admin-input md:col-span-2" value={item.desc} onChange={e => updateMenuItem(item.id, {desc: e.target.value})} />
+                                                            </div>
+                                                        ) : (
+                                                            <>
+                                                                <p className="font-sinhala text-gold font-bold">{item.sinhala}</p>
+                                                                <p className="text-sm text-gray-400">{item.english} - Rs. {item.price}</p>
+                                                            </>
+                                                        )}
+                                                    </div>
+                                                    <div className="flex gap-2">
+                                                        <button onClick={() => setEditMenuItem(editMenuItem === item.id ? null : item.id)} className="p-2 text-gold hover:bg-gold/10 rounded-lg">
+                                                            <Icon name="Pencil" size={18} />
+                                                        </button>
+                                                        <button onClick={() => deleteMenuItem(item.id)} className="p-2 text-red-400 hover:bg-red-900/20 rounded-lg">
+                                                            <Icon name="Trash2" size={18} />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                                
+                                {activeSection === 'hero' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">Homepage Editor</h2>
+                                        <div className="glass-card p-6 rounded-xl space-y-4">
+                                            <div>
+                                                <label className="text-gold block mb-2">Title</label>
+                                                <input className="admin-input" value={heroText.title} onChange={e => setHeroText({...heroText, title: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">Sinhala Subtitle</label>
+                                                <input className="admin-input font-sinhala" value={heroText.sinhalaSubtitle} onChange={e => setHeroText({...heroText, sinhalaSubtitle: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">English Subtitle</label>
+                                                <input className="admin-input" value={heroText.englishSubtitle} onChange={e => setHeroText({...heroText, englishSubtitle: e.target.value})} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                                
+                                {activeSection === 'about' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">About Editor</h2>
+                                        <div className="glass-card p-6 rounded-xl space-y-4">
+                                            <div>
+                                                <label className="text-gold block mb-2">Sinhala Text</label>
+                                                <textarea className="admin-input h-32 font-sinhala" value={aboutText.sinhala} onChange={e => setAboutText({...aboutText, sinhala: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">English Text</label>
+                                                <textarea className="admin-input h-32" value={aboutText.english} onChange={e => setAboutText({...aboutText, english: e.target.value})} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                                
+                                {activeSection === 'gallery' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">Gallery Manager</h2>
+                                        <div className="glass-card p-6 rounded-xl mb-6">
+                                            <h3 className="text-gold mb-4">Add Image URL</h3>
+                                            <div className="flex gap-2">
+                                                <input id="newGalleryUrl" className="admin-input flex-1" placeholder="https://..." />
+                                                <button onClick={() => {
+                                                    const url = document.getElementById('newGalleryUrl').value;
+                                                    if (url) { addGalleryImage(url); document.getElementById('newGalleryUrl').value = ''; }
+                                                }} className="btn-gold">
+                                                    <Icon name="Plus" size={18} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div className="grid sm:grid-cols-3 gap-4">
+                                            {gallery.map((img, idx) => (
+                                                <div key={idx} className="relative group">
+                                                    <img src={img} alt="" className="w-full h-40 object-cover rounded-xl" />
+                                                    <button onClick={() => removeGalleryImage(idx)} className="absolute top-2 right-2 p-2 bg-red-600 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                                                        <Icon name="Trash2" size={16} />
+                                                    </button>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+                                
+                                {activeSection === 'contact' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">Contact Editor</h2>
+                                        <div className="glass-card p-6 rounded-xl space-y-4">
+                                            <div>
+                                                <label className="text-gold block mb-2">Phone</label>
+                                                <input className="admin-input" value={contactInfo.phone} onChange={e => setContactInfo({...contactInfo, phone: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">WhatsApp</label>
+                                                <input className="admin-input" value={contactInfo.whatsapp} onChange={e => setContactInfo({...contactInfo, whatsapp: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">Facebook URL</label>
+                                                <input className="admin-input" value={contactInfo.facebook} onChange={e => setContactInfo({...contactInfo, facebook: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">Location</label>
+                                                <input className="admin-input" value={contactInfo.location} onChange={e => setContactInfo({...contactInfo, location: e.target.value})} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                                
+                                {activeSection === 'catering' && (
+                                    <div>
+                                        <h2 className="text-3xl font-bold gold-gradient-text mb-6">Catering Editor</h2>
+                                        <div className="glass-card p-6 rounded-xl space-y-4">
+                                            <div>
+                                                <label className="text-gold block mb-2">Sinhala Text</label>
+                                                <textarea className="admin-input h-32 font-sinhala" value={cateringText.sinhala} onChange={e => setCateringText({...cateringText, sinhala: e.target.value})} />
+                                            </div>
+                                            <div>
+                                                <label className="text-gold block mb-2">English Text</label>
+                                                <textarea className="admin-input h-32" value={cateringText.english} onChange={e => setCateringText({...cateringText, english: e.target.value})} />
+                                            </div>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+            
+            // Admin Login Modal
+            const AdminLogin = () => {
+                if (!showAdminLogin) return null;
+                return (
+                    <div className="fixed inset-0 z-[4000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+                        <div className="glass-card p-8 rounded-2xl max-w-md w-full relative">
+                            <button onClick={() => setShowAdminLogin(false)} className="absolute top-4 right-4 text-gray-400 hover:text-white">
+                                <Icon name="X" size={24} />
+                            </button>
+                            <h2 className="text-2xl font-bold gold-gradient-text mb-6 text-center">Admin Login</h2>
+                            <input type="password" 
+                                className="admin-input text-center text-lg tracking-widest" 
+                                placeholder="Enter Password"
+                                value={adminPassword}
+                                onChange={e => setAdminPassword(e.target.value)}
+                                onKeyPress={e => e.key === 'Enter' && handleAdminLogin()}
+                            />
+                            <button onClick={handleAdminLogin} className="w-full btn-gold mt-4 justify-center">
+                                <Icon name="Lock" size={18} /> Login
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+            
+            // Floating WhatsApp
+            const FloatingWhatsApp = () => (
+                <a href={`https://wa.me/94${contactInfo.whatsapp.slice(1)}`} target="_blank" className="floating-whatsapp">
+                    <Icon name="MessageCircle" size={32} />
+                </a>
+            );
+            
+            return (
+                <div className="min-h-screen bg-black text-gray-100">
+                    <Navigation />
+                    <Hero />
+                    <About />
+                    <Menu />
+                    <Catering />
+                    <Gallery />
+                    <OrderForm />
+                    <Contact />
+                    <Footer />
+                    <FloatingWhatsApp />
+                    <AdminLogin />
+                    <AdminPanel />
+                </div>
+            );
+        };
+        
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
